@@ -1,0 +1,16 @@
+services:
+  lakehouse:
+    build: .
+    image: retail-bi-datalakehouse:latest
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    command: ["--stage", "all"]
+
+  tests:
+    build: .
+    image: retail-bi-datalakehouse:latest
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    entrypoint: ["python", "-m", "pytest", "-v"]

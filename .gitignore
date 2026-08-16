@@ -1,0 +1,29 @@
+# Dados gerados pelo pipeline (recriados a partir do estágio "seed")
+data/raw/*
+data/bronze/*
+data/silver/*
+data/gold/*
+!data/raw/.gitkeep
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Spark / metastore local
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+_SUCCESS
+
+# IDE / SO
+.vscode/
+.DS_Store
+Thumbs.db
