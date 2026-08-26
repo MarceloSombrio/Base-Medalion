@@ -1,7 +1,7 @@
 services:
   lakehouse:
     build: .
-    image: retail-bi-datalakehouse:latest
+    image: base-medalion:latest
     volumes:
       - ./data:/app/data
       - ./config:/app/config
@@ -9,7 +9,7 @@ services:
 
   tests:
     build: .
-    image: retail-bi-datalakehouse:latest
+    image: base-medalion:latest
     volumes:
       - ./data:/app/data
       - ./config:/app/config

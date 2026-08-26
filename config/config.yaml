@@ -1,0 +1,14 @@
+paths:
+  raw: data/raw
+  bronze: data/bronze
+  silver: data/silver
+  gold: data/gold
+
+spark:
+  app_name: base-medalion
+  master: local[*]
+  driver_memory: 2g
+
+sample:
+  seed: 42
+  n_sales: 2500
