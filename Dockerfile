@@ -1,7 +1,7 @@
-# Python 3.11 + Java 17: combinação estável e homologada para o PySpark,
-# isolada do Python do host (evita o bug conhecido do PySpark com Python 3.12+ no Windows).
-# Fixado em "bookworm" (Debian 12): releases mais novos do Debian (ex.: trixie)
-# removeram o pacote openjdk-17-jre-headless do repositório.
+# Python 3.11 + Java 17: a stable combo for PySpark,
+# isolated from the host Python (avoids the known PySpark bug with Python 3.12+ on Windows).
+# Pinned to "bookworm" (Debian 12): newer Debian releases (e.g. trixie)
+# dropped the openjdk-17-jre-headless package from the default repo.
 FROM python:3.11-slim-bookworm
 
 ENV DEBIAN_FRONTEND=noninteractive \
