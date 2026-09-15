@@ -1,11 +1,18 @@
 # Base-Medalion
 
+[![tests](https://github.com/MarceloSombrio/Base-Medalion/actions/workflows/tests.yml/badge.svg)](https://github.com/MarceloSombrio/Base-Medalion/actions/workflows/tests.yml)
+
 Medallion ETL (**Bronze → Silver → Gold**) in PySpark for a fictional grocery chain, **Rede Mercado Horizonte**.
 
 This repo is the engineering layer behind [retail-bi-solution](https://github.com/MarceloSombrio/retail-bi-solution): it turns messy POS extracts into the Parquet marts that BI / an API can read.
 
-```
-CSV (raw) → Bronze (raw Parquet) → Silver (clean) → Gold (marts) → Power BI / API
+```mermaid
+flowchart LR
+  raw["Raw CSV\ncomma decimals, dupes, null SKUs"] --> bronze[Bronze Parquet]
+  bronze --> silver["Silver\ntyped, deduped, partitioned"]
+  silver --> gold["Gold marts"]
+  gold --> pbi[Power BI]
+  gold --> api[retail-bi-solution API]
 ```
 
 It runs in Docker (Python 3.11 + Java 17) so you do not need a local Spark install. PySpark is painful on Python 3.12+ on Windows; the image sidesteps that.
@@ -16,6 +23,15 @@ It runs in Docker (Python 3.11 + Java 17) so you do not need a local Spark insta
 - **Bronze** — CSVs dumped to Parquet as-is, plus `_ingested_at` / `_source_file`.
 - **Silver** — typed, trimmed, deduplicated. `vendas` is enriched with store/product attributes and `valor_venda` / `margem`, partitioned by year/month.
 - **Gold** — `vendas` and `kpis_lojas` (same grain as the BI API), plus `vendas_por_categoria_mes` and `top_produtos`.
+
+### Gold marts
+
+| Mart | Grain | Why it exists |
+| --- | --- | --- |
+| `vendas` | one sale line | fact table for BI |
+| `kpis_lojas` | store | revenue, margin, avg ticket |
+| `vendas_por_categoria_mes` | year / month / category | trend |
+| `top_produtos` | product (top 10) | ranking |
 
 ## Project layout
 
@@ -51,7 +67,9 @@ python -c "import duckdb; print(duckdb.sql(\"select * from 'data/gold/kpis_lojas
 
 ## Pairing with the BI repo
 
-`data/gold/vendas` and `data/gold/kpis_lojas` match the `/vendas` and `/kpis/lojas` payloads in `retail-bi-solution`. Point **Get Data → Folder/Parquet** at those folders and reuse the same model.
+`data/gold/vendas` and `data/gold/kpis_lojas` match the `/vendas` and `/kpis/lojas` payloads in [retail-bi-solution](https://github.com/MarceloSombrio/retail-bi-solution). Point **Get Data → Folder/Parquet** at those folders and reuse the same model.
+
+The serving SQL for those grains is in [`retail-bi-solution/sql`](https://github.com/MarceloSombrio/retail-bi-solution/tree/main/sql).
 
 ## Stack
 
